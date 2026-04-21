@@ -16,19 +16,17 @@ public class Main {
     public void run() {
         try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
             Future<Result> task1 = executor.submit(() -> fetchData("User", 1));
-            /*
             Future<Result> task2 = executor.submit(() -> fetchData("Order", 1));
             Future<Result> task3 = executor.submit(() -> fetchData("Payment", 1));
 
 
-/*
-Result result1 =  task1.get();
-Result result2 =  task2.get();
-Result result3 = task3.get();
+            Result result1 = task1.get();
+            Result result2 = task2.get();
+            Result result3 = task3.get();
             System.out.println(result1);
             System.out.println(result2);
             System.out.println(result3);
-            */
+
 
         } catch (Exception e) {
             throw new RuntimeException(e);
